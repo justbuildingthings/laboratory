@@ -1,0 +1,639 @@
+@import "tailwindcss";
+/* The design-system base tokens, copied from Helix. The theme below re-points them. */
+@import "../../vendor/helix/theme.css";
+@import "../../vendor/helix/color.css";
+
+/*
+ * The theme — the ONE place this app's colour, type, corner and control-size values live.
+ * No file under src/ holds a hex colour or a pixel font size; a component asks for a token, a
+ * `type-*` role or a Tailwind utility that resolves to one. A value that is missing is added here
+ * first.
+ *
+ * How it is applied: the design-system base tokens (vendor/helix/) resolve each colour as
+ * `var(--X-oklch, var(--X))`, and always define the `-oklch` twin. So the theme re-points those
+ * custom properties and sets BOTH names of every token. Every design-system component, and every
+ * utility that reads one of its colours, re-skins from this block. The values are the light theme;
+ * there is no dark theme in this app.
+ *
+ * Unlayered on purpose: unlayered rules beat layered ones whatever the load order, and the base
+ * tokens sit in a layer, so anything meant to override them has to sit out here too.
+ */
+
+/*
+ * Surfaces the library leaves to us. Both have to be theme tokens, not plain custom properties:
+ * our build only emits a utility for a colour it knows about at build time, and neither
+ * `.bg-card` nor `.bg-surface-head` exists in the library's own stylesheet.
+ *
+ * - card: the library's Card asks for `bg-card` but never defines the colour. White, so a card
+ *   always stands off the page canvas.
+ * - surface-head: the table header, white like a card.
+ * - row-hover: the grey of the library's row hover (`muted` at 50%) laid on a card, as one solid
+ *   colour, for a table whose sticky cells must cover what scrolls under them.
+ * - border-strong: the 2px rule under a table header and over its footer.
+ */
+@source inline("bg-card text-card-foreground");
+
+@theme {
+  --color-card: var(--background);
+  --color-card-foreground: var(--foreground);
+  --color-surface-head: var(--background);
+  --color-row-hover: color-mix(in srgb, var(--muted) 50%, var(--background));
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+}
+
+/* ══ Theme · light ══════════════════════════════════════════════ */
+:root {
+  color-scheme: light;
+
+  /* neutral ramp — drives every gray-*, bg-surface, border-border usage */
+  --coolgray-50: #eaeff7;
+  --coolgray-50-oklch: #eaeff7;
+  --coolgray-100: #e2e9f4;
+  --coolgray-100-oklch: #e2e9f4;
+  --coolgray-200: #d3dcea;
+  --coolgray-200-oklch: #d3dcea;
+  --coolgray-300: #b6c0cf;
+  --coolgray-300-oklch: #b6c0cf;
+  --coolgray-400: #8a94a8;
+  --coolgray-400-oklch: #8a94a8;
+  --coolgray-500: #6b778d;
+  --coolgray-500-oklch: #6b778d;
+  --coolgray-600: #556075;
+  --coolgray-600-oklch: #556075;
+  --coolgray-700: #3f4a5c;
+  --coolgray-700-oklch: #3f4a5c;
+  --coolgray-900: #1c2431;
+  --coolgray-900-oklch: #1c2431;
+
+  /* warm neutral ramp — neutralised onto the cool ramp so no warm greys survive */
+  --warmgray-50: #eaeff7;
+  --warmgray-50-oklch: #eaeff7;
+  --warmgray-100: #e2e9f4;
+  --warmgray-100-oklch: #e2e9f4;
+  --warmgray-200: #d3dcea;
+  --warmgray-200-oklch: #d3dcea;
+  --warmgray-250: #c4cfdf;
+  --warmgray-250-oklch: #c4cfdf;
+  --warmgray-400: #8a94a8;
+  --warmgray-400-oklch: #8a94a8;
+  --warmgray-600: #556075;
+  --warmgray-600-oklch: #556075;
+  --warmgray-950: #0f1520;
+  --warmgray-950-oklch: #0f1520;
+
+  /* brand blue */
+  --cj-blue: #306fc7;
+  --cj-blue-oklch: #306fc7;
+  --cj-blue-50: #ebf2fc;
+  --cj-blue-50-oklch: #ebf2fc;
+  --cj-blue-100: #d7e4f8;
+  --cj-blue-100-oklch: #d7e4f8;
+  --cj-blue-200: #b3ccf1;
+  --cj-blue-200-oklch: #b3ccf1;
+  --cj-blue-300: #86ade7;
+  --cj-blue-300-oklch: #86ade7;
+  --cj-blue-500: #4f86d4;
+  --cj-blue-500-oklch: #4f86d4;
+  --cj-blue-600: #306fc7;
+  --cj-blue-600-oklch: #306fc7;
+  --cj-blue-700: #245ba6;
+  --cj-blue-700-oklch: #245ba6;
+  --cj-blue-800: #1c4680;
+  --cj-blue-800-oklch: #1c4680;
+  --cj-blue-900: #16375f;
+  --cj-blue-900-oklch: #16375f;
+
+  /* brand red */
+  --cj-red: #da3832;
+  --cj-red-oklch: #da3832;
+  --cj-red-50: #fbe9e7;
+  --cj-red-50-oklch: #fbe9e7;
+  --cj-red-200: #f4c2be;
+  --cj-red-200-oklch: #f4c2be;
+  --cj-red-300: #ec9e98;
+  --cj-red-300-oklch: #ec9e98;
+  --cj-red-600: #bf322c;
+  --cj-red-600-oklch: #bf322c;
+  --cj-red-700: #9a2823;
+  --cj-red-700-oklch: #9a2823;
+
+  /* brand yellow */
+  --cj-yellow: #f6c24a;
+  --cj-yellow-oklch: #f6c24a;
+  --cj-yellow-50: #fdf6e4;
+  --cj-yellow-50-oklch: #fdf6e4;
+  --cj-yellow-300: #f9dc9b;
+  --cj-yellow-300-oklch: #f9dc9b;
+  --cj-yellow-400: #f6c24a;
+  --cj-yellow-400-oklch: #f6c24a;
+  --cj-yellow-500: #e0a81f;
+  --cj-yellow-500-oklch: #e0a81f;
+  --cj-yellow-600: #b8850f;
+  --cj-yellow-600-oklch: #b8850f;
+  --cj-yellow-700: #7a5a0e;
+  --cj-yellow-700-oklch: #7a5a0e;
+
+  /* brand green */
+  --cj-green: #43938f;
+  --cj-green-oklch: #43938f;
+  --cj-green-600: #1c7958;
+  --cj-green-600-oklch: #1c7958;
+  --cj-green-700: #145c42;
+  --cj-green-700-oklch: #145c42;
+
+  /* brand purple */
+  --cj-purple: #6d4fc4;
+  --cj-purple-oklch: #6d4fc4;
+  --cj-purple-600: #6d4fc4;
+  --cj-purple-600-oklch: #6d4fc4;
+  --cj-purple-700: #573fa0;
+  --cj-purple-700-oklch: #573fa0;
+
+  /* semantic */
+  --accent: #eaeff7;
+  --accent-oklch: #eaeff7;
+  --accent-foreground: #1c2431;
+  --accent-foreground-oklch: #1c2431;
+  --background: #ffffff;
+  --background-oklch: #ffffff;
+  --border: #d3dcea;
+  --border-oklch: #d3dcea;
+  /* the strong rule: under a table header, over its footer, under a page-level bar. */
+  --border-strong: var(--coolgray-300);
+  --caution: #f6c24a;
+  --caution-oklch: #f6c24a;
+  --caution-foreground: #3d2c04;
+  --caution-foreground-oklch: #3d2c04;
+  --caution-strong: #7a5a0e;
+  --caution-strong-oklch: #7a5a0e;
+  --danger: #fbe1df;
+  --danger-oklch: #fbe1df;
+  --danger-foreground: #bf322c;
+  --danger-foreground-oklch: #bf322c;
+  --destructive: #bf322c;
+  --destructive-oklch: #bf322c;
+  --destructive-foreground: #ffffff;
+  --destructive-foreground-oklch: #ffffff;
+  --destructive-strong: #8f221e;
+  --destructive-strong-oklch: #8f221e;
+  --foreground: #1c2431;
+  --foreground-oklch: #1c2431;
+  --input: #8a94a8;
+  --input-oklch: #8a94a8;
+  --muted: #e2e9f4;
+  --muted-oklch: #e2e9f4;
+  --muted-foreground: #556075;
+  --muted-foreground-oklch: #556075;
+  --popover: #ffffff;
+  --popover-oklch: #ffffff;
+  --popover-foreground: #1c2431;
+  --popover-foreground-oklch: #1c2431;
+  --primary: #306fc7;
+  --primary-oklch: #306fc7;
+  --primary-foreground: #ffffff;
+  --primary-foreground-oklch: #ffffff;
+  --primary-strong: #245ba6;
+  --primary-strong-oklch: #245ba6;
+  --secondary: #556075;
+  --secondary-oklch: #556075;
+  --secondary-foreground: #ffffff;
+  --secondary-foreground-oklch: #ffffff;
+  --secondary-strong: #3f4a5c;
+  --secondary-strong-oklch: #3f4a5c;
+  --warning: #faedcf;
+  --warning-oklch: #faedcf;
+  --warning-foreground: #7a5a0e;
+  --warning-foreground-oklch: #7a5a0e;
+
+  /* DS `--base-*` / outline-button family — the library bakes these as light literals
+     (`#0a0a0a` / `#e5e5e5` / `#fff`) and its outline buttons read them as arbitrary values. */
+  --base-foreground: #1c2431;
+  --base-input: #d3dcea;
+  --base-border: #d3dcea;
+  --base-muted-foreground: #556075;
+  --custom-background-dark-input-30: #ffffff;
+
+  /* fonts — IBM Plex Sans for Latin, IBM Plex Sans Thai for Thai (Plex Sans has no Thai glyphs, so
+     the browser falls through to the second family per character). All four library face tokens
+     point at the same stack; the weights are loaded in main.tsx. */
+  --font-cj-regular: "IBM Plex Sans", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-cj-thin: var(--font-cj-regular);
+  --font-cj-title: var(--font-cj-regular);
+  --font-cj-title-bold: var(--font-cj-regular);
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* corners — ONE radius, 6px, for cards, buttons, fields, menus. `sm` and `md` are the same
+     value on purpose: the library's buttons read `sm` and its fields read `md`, and equal values
+     are what make them agree. xs/chip/lg/pill are for marks, small chips, floating panels and
+     status pills; use `rounded-md` for everything else. */
+  --radius: 6px;
+  --radius-xs: 2px;
+  --radius-chip: 4px;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 9999px;
+
+  /* control heights — buttons and fields 34px, small buttons 30px, a form's own actions 40px. */
+  --control-h: 34px;
+  --control-h-sm: 30px;
+  --control-h-lg: 40px;
+
+  /* text colour roles, drawn from the ramp above. */
+  --content-primary: var(--coolgray-900);
+  --content-secondary: var(--coolgray-700);
+  --content-muted: var(--coolgray-600);
+  --content-subtle: var(--coolgray-500);
+  --content-inverse: #ffffff;
+  --content-link: var(--primary);
+  --content-info: var(--status-info-fg);
+  --content-success: var(--status-success-fg);
+  --content-danger: var(--destructive);
+  --content-warning: var(--status-warning-fg);
+
+  /* status pairs: text on tinted ground. */
+  --status-success-fg: #1c7958;
+  --status-success-bg: #dcf1e7;
+  --status-warning-fg: var(--warning-foreground);
+  --status-warning-bg: var(--warning);
+  --status-danger-fg: var(--danger-foreground);
+  --status-danger-bg: var(--danger);
+  --status-info-fg: #2b5fa8;
+  --status-info-bg: #dfe9f8;
+  --status-neutral-fg: var(--coolgray-700);
+  --status-neutral-bg: var(--coolgray-100);
+
+  /* navigation rail — a dark surface of its own, not a content surface. */
+  --sidebar-bg: #16202e;
+  --sidebar-border: #22303f;
+  --sidebar-text: #aebbcd;
+  --sidebar-text-active: #ffffff;
+  --sidebar-active-bg: #25334a;
+  --sidebar-hover-bg: #1d283a;
+
+  /* the brand blue and yellow, for a logo mark. */
+  --logo-blue: #306fc7;
+  --logo-yellow: #f6c24a;
+
+  /* Tailwind's default palettes, re-pointed onto the ramps above. The library's compiled
+     stylesheet paints its fields, badges and menus with `gray-*`, `blue-*`, `red-*`, `green-*`,
+     `yellow-*` and `amber-*` utilities, which read Tailwind's own oklch values — so without this
+     an input border or a badge tint stays stock Tailwind whatever the theme says. Only the
+     steps the library or this app actually use are listed. */
+  --color-gray-50: var(--coolgray-50);
+  --color-gray-100: var(--coolgray-100);
+  --color-gray-200: var(--coolgray-200);
+  --color-gray-300: var(--coolgray-300);
+  --color-gray-400: var(--coolgray-400);
+  --color-gray-500: var(--coolgray-500);
+  --color-gray-600: var(--coolgray-600);
+  --color-gray-700: var(--coolgray-700);
+  --color-gray-800: #2c3646;
+  --color-gray-900: var(--coolgray-900);
+  --color-gray-950: var(--warmgray-950);
+  --color-blue-50: var(--cj-blue-50);
+  --color-blue-100: var(--cj-blue-100);
+  --color-blue-200: var(--cj-blue-200);
+  --color-blue-500: var(--cj-blue-500);
+  --color-blue-600: var(--cj-blue-600);
+  --color-blue-700: var(--cj-blue-700);
+  --color-blue-800: var(--cj-blue-800);
+  --color-blue-900: var(--cj-blue-900);
+  --color-red-50: var(--cj-red-50);
+  --color-red-100: var(--danger);
+  --color-red-200: var(--cj-red-200);
+  --color-red-500: var(--cj-red);
+  --color-red-600: var(--cj-red-600);
+  --color-green-50: var(--status-success-bg);
+  --color-green-500: var(--cj-green);
+  --color-green-600: var(--cj-green-600);
+  --color-green-700: var(--cj-green-700);
+  --color-yellow-50: var(--cj-yellow-50);
+  --color-yellow-600: var(--cj-yellow-600);
+  --color-amber-500: var(--cj-yellow-500);
+
+  /* elevation — spent by role, not stamped on everything (vector-theme-tokens.md §10).
+     0 flush rows · 1 card · 2 sticky header · 4 menu and popover · 5 dialog. */
+  --elev-0: none;
+  --elev-1:
+    0 1px 1px rgba(15, 22, 36, 0.04), 0 3px 6px -2px rgba(15, 22, 36, 0.07),
+    0 10px 20px -12px rgba(15, 22, 36, 0.1);
+  --elev-2: 0 1px 0 var(--border), 0 4px 14px -10px rgba(15, 22, 36, 0.22);
+  --elev-4: 0 1px 2px rgba(15, 22, 36, 0.06), 0 12px 28px -12px rgba(15, 22, 36, 0.22);
+  --elev-5: 0 20px 56px -16px rgba(0, 0, 0, 0.45);
+  --elev-toast: 0 12px 28px -12px rgba(15, 22, 36, 0.4);
+  /* the side panel, cast leftwards over the page it covers. */
+  --elev-3: -14px 0 44px -18px rgba(18, 30, 50, 0.34);
+
+  /* the scrim behind a dialog. */
+  --overlay: rgb(28 36 49 / 0.34);
+}
+
+@layer base {
+  /* Tailwind's preflight leaves every border at currentColor, which is near-black text here, so
+     any component that just says `border` draws a hard black line. One rule gives the whole app
+     the theme's border colour; nothing needs to pass a border colour of its own. */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  body {
+    font-family: var(--font-cj-regular);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* The library's Input carries no corner at all, and preflight squares every field, so a field
+     came out at 0px next to 6px buttons. In the base layer, so a `rounded-*` utility still wins. */
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  textarea,
+  select {
+    border-radius: var(--radius-md);
+  }
+}
+
+/*
+ * The library's Button bakes its radius (0.25rem) and font size (16px) as literals, so the
+ * wrapper in src/components/Button.tsx sets height; this brings the rest onto the tokens.
+ */
+button.inline-flex.cursor-pointer.transition-colors {
+  border-radius: var(--radius-sm);
+}
+
+/*
+ * Control consistency — one radius and one focus treatment for every field, select and popover
+ * trigger, replacing the per-component rings (vector-theme-tokens.md, "Control consistency").
+ */
+[data-slot="popover-trigger"],
+[data-slot="form-control"] {
+  border-radius: var(--radius-sm);
+}
+
+/*
+ * Focus: one treatment for every control: a field, select or popover trigger drops the outline and turns its border primary.
+ * The library's select trigger carries no slot name, so it is matched as `button[role=combobox]`.
+ * A field in error keeps its red border while focused instead. The library's Input carries
+ * `focus:border-gray-400`, which beats `border-destructive` on focus, so the error used to vanish
+ * exactly while the user fixed it; the error rule further down holds it. Buttons keep the
+ * library's own focus ring, as there.
+ */
+:is(
+  [data-slot="popover-trigger"],
+  [data-slot="form-control"],
+  button[role="combobox"],
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  textarea,
+  select
+):focus-visible {
+  outline: none;
+}
+
+:is(
+    [data-slot="popover-trigger"],
+    [data-slot="form-control"],
+    button[role="combobox"],
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    textarea,
+    select
+  ):focus-visible:not([aria-invalid="true"], .border-destructive) {
+  border-color: var(--color-primary);
+}
+
+/*
+ * A button or link: the library draws no visible focus on most of its buttons, so they take a
+ * 2px primary outline, 2px outside the edge.
+ * Tabs and the select trigger are buttons too, with their own rules here, so they are left out.
+ */
+:is(button:not([role="tab"], [role="combobox"]), a[href]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+}
+
+/* A tab, as there: a 2px primary outline inside the tab, in place of the library's ring. */
+[role="tab"]:focus {
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+}
+
+[role="tab"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Placeholder text in the subtle grey. */
+:is(input, textarea)::placeholder {
+  color: var(--content-subtle);
+}
+
+/*
+ * A field in error : the danger red edge, doubled by a 1px ring so it
+ * reads at a glance, focused or not.
+ */
+:is(
+  [data-slot="popover-trigger"],
+  [data-slot="form-control"],
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  textarea,
+  select
+):is([aria-invalid="true"], .border-destructive) {
+  border-color: var(--status-danger-fg);
+  box-shadow: 0 0 0 1px var(--status-danger-fg);
+}
+
+/*
+ * Surfaces. A card sits one level off the canvas; menus, selects and popovers float at level 4;
+ * a dialog floats highest, on the larger corner, over the theme's scrim.
+ */
+[data-slot="card"] {
+  box-shadow: var(--elev-1);
+}
+
+[data-slot="popover-content"],
+[data-radix-popper-content-wrapper] > * {
+  border-radius: var(--radius-sm);
+  box-shadow: var(--elev-4);
+}
+
+[data-slot="dialog-content"] {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-5);
+}
+
+[data-slot="dialog-overlay"] {
+  background-color: var(--overlay);
+}
+
+/*
+ * The save toast: the success pair , a 1px edge in the
+ * success colour at 30%, a soft shadow, the date and time under the title in the secondary text
+ * colour, and the × inside on the right rather than floating over the corner. The library's
+ * `toast()` replaces any class passed to it with its variant's `!bg-*` and `!border`, so this
+ * hangs off the toaster (`SaveToaster`) and needs `!important`. It sits in the base layer on
+ * purpose: an `!important` in an earlier layer beats one in `utilities`, where an unlayered one
+ * would lose to it.
+ */
+@layer base {
+  /* The toaster is as wide as the toast, so the toast sits on the centre line. */
+  .save-toaster {
+    --width: 320px !important;
+  }
+
+  .save-toaster [data-sonner-toast] {
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 10px 44px 10px 12px !important;
+    border: 1px solid color-mix(in srgb, var(--status-success-fg) 30%, transparent) !important;
+    border-radius: var(--radius-md) !important;
+    background-color: var(--status-success-bg) !important;
+    color: var(--status-success-fg) !important;
+    box-shadow: var(--elev-toast) !important;
+    font: 400 0.8125rem/1.25rem var(--font-cj-regular) !important;
+  }
+
+  .save-toaster [data-sonner-toast] [data-title] {
+    color: var(--status-success-fg) !important;
+  }
+
+  .save-toaster [data-sonner-toast] [data-close-button] {
+    left: auto !important;
+    right: 8px !important;
+    top: 50% !important;
+    width: 28px !important;
+    height: 28px !important;
+    transform: translateY(-50%) !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--content-secondary) !important;
+  }
+}
+
+/*
+ * Type roles for the library's own components, whose Button and Badge stamp a font-size or weight
+ * utility of their own. These sit in the utilities layer, after the library's stylesheet, so these
+ * values win: a semibold button label (13px on a small button), a regular 12/16 chip,
+ * and the section-title heading on the library's dialog and sheet titles.
+ */
+@layer utilities {
+  .type-panel-title {
+    font: 700 1rem/1.5rem var(--font-cj-title);
+  }
+  .type-button {
+    font: 600 0.875rem/1.25rem var(--font-cj-regular);
+  }
+  .type-button-sm {
+    font: 600 0.8125rem/1.125rem var(--font-cj-regular);
+  }
+  .type-badge {
+    font: 400 0.75rem/1rem var(--font-cj-regular);
+  }
+}
+
+/*
+ * Typography roles. One `type-*` role per text node (sets size, line height, face and weight),
+ * plus optionally one `text-content-*` colour. Do NOT combine with text-[Npx] / font-* /
+ * text-gray-* on the same node.
+ *
+ *   body 14/20 · small 12/16 · page title 20/28 bold (`type-heading-lg`) ·
+ *   section title 16/24 bold (`type-heading-sm`) · table 13/18 (`type-table`)
+ */
+@layer components {
+  .type-display {
+    font: 700 1.75rem/2.125rem var(--font-cj-title-bold);
+  }
+  .type-heading-lg {
+    font: 700 1.25rem/1.75rem var(--font-cj-title-bold);
+  }
+  .type-heading-md {
+    font: 700 1.125rem/1.625rem var(--font-cj-title);
+  }
+  .type-heading-sm {
+    font: 700 1rem/1.5rem var(--font-cj-title);
+  }
+  .type-overline {
+    font: 700 0.75rem/1rem var(--font-cj-title-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .type-label-md {
+    font: 400 0.875rem/1.25rem var(--font-cj-regular);
+  }
+  .type-label-sm {
+    font: 400 0.75rem/1rem var(--font-cj-regular);
+  }
+  .type-body-md {
+    font: 400 0.875rem/1.25rem var(--font-cj-thin);
+  }
+  .type-body-sm {
+    font: 400 0.75rem/1rem var(--font-cj-thin);
+  }
+  .type-table {
+    font: 400 0.8125rem/1.125rem var(--font-cj-regular);
+  }
+  /* banners and the lists in a pop-up: 13/20. */
+  .type-notice {
+    font: 400 0.8125rem/1.25rem var(--font-cj-regular);
+  }
+  .type-notice-strong {
+    font: 600 0.8125rem/1.25rem var(--font-cj-regular);
+  }
+  .type-table-strong {
+    font: 600 0.8125rem/1.125rem var(--font-cj-regular);
+  }
+  .type-mono-sm {
+    font: 400 0.75rem/1rem var(--font-mono);
+  }
+  .type-mono-table-strong {
+    font: 600 0.8125rem/1.125rem var(--font-mono);
+  }
+  .type-micro {
+    font: 400 0.6875rem/0.875rem var(--font-cj-regular);
+    letter-spacing: 0.02em;
+  }
+  .type-micro-strong {
+    font: 600 0.6875rem/0.875rem var(--font-cj-regular);
+    letter-spacing: 0.02em;
+  }
+  /* column heads and field captions on the printed sheets: uppercase, tracked wider. */
+  .type-micro-caps {
+    font: 600 0.6875rem/0.875rem var(--font-cj-regular);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .text-content-primary {
+    color: var(--content-primary);
+  }
+  .text-content-secondary {
+    color: var(--content-secondary);
+  }
+  .text-content-muted {
+    color: var(--content-muted);
+  }
+  .text-content-subtle {
+    color: var(--content-subtle);
+  }
+  .text-content-inverse {
+    color: var(--content-inverse);
+  }
+  .text-content-link {
+    color: var(--content-link);
+  }
+  .text-content-info {
+    color: var(--content-info);
+  }
+  .text-content-success {
+    color: var(--content-success);
+  }
+  .text-content-danger {
+    color: var(--content-danger);
+  }
+  .text-content-warning {
+    color: var(--content-warning);
+  }
+}
