@@ -1,0 +1,10 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+loop/
+.env
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
